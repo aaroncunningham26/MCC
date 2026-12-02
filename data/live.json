@@ -1,6 +1,6 @@
 {
  "_note": "Dynamic data pulled fresh each weekly run. Everything here is genuinely live: the open month, last-week giving, bank/loan balances, PCO committed/retention (rolling 12mo), and Ramp activity. Overwrite this file each run; the renderer merges it with the warehouse (closed-month actuals, budget, loan terms).",
- "run_date": "November 25, 2026",
+ "run_date": "December 2, 2026",
  "run_weekday": "Wednesday",
  "data_through": "November 22, 2026",
  "weeks_ytd": 47,
@@ -15,13 +15,13 @@
   "partial": true
  },
  "last_week_giving": 29290.68,
- "bank": 741313.51,
+ "bank": 706850.24,
  "loan_balance": 1431353.21,
  "giving_health": {
   "committed": 294,
-  "households": 498,
-  "new_donors_year": 64,
-  "new_donors_week": 1,
+  "households": 507,
+  "new_donors_year": 66,
+  "new_donors_week": 0,
   "donors_ttm": 369,
   "donors_ttm_prior": 351,
   "donor_households_ttm": 329,
@@ -38,49 +38,105 @@
   "basis": "household"
  },
  "ramp": {
-  "card_mtd": 18638.14,
-  "card_mtd_n": 122,
-  "card_7d": 5747.28,
-  "card_7d_n": 40,
-  "ap_paid_mtd": 4130.43,
-  "ap_paid_n": 8,
+  "card_mtd": 20998.57,
+  "card_mtd_n": 145,
+  "card_7d": 5530.08,
+  "card_7d_n": 36,
+  "ap_paid_mtd": 6766.56,
+  "ap_paid_n": 14,
   "card_over": [
    [
-    "11/18",
-    "Church Media Squad",
-    "Kyla Whetstone",
-    "Avery's Church Circle sub",
-    1597.0
+    "12/1",
+    "Church Finance",
+    "Aaron Cunningham",
+    "AC - Outsourced accounting subscription",
+    1780.0
    ],
    [
-    "11/22",
-    "UPrinting",
-    "Jenn Borden",
-    "JB- green boxes for visitors",
-    699.04
+    "12/1",
+    "Himco Waste Away Service",
+    "Wrennie Howard",
+    "trash removal",
+    566.15
    ],
    [
-    "11/21",
-    "C J Dannemiller Co",
-    "Joe Miller",
-    "",
-    524.67
+    "11/29",
+    "Subsplash",
+    "Aaron Cunningham",
+    "AC - Subsplash subscription",
+    561.39
    ]
   ],
-  "bills_paid": [],
-  "ap_out": 13566.62,
-  "ap_open_n": 20
+  "bills_paid": [
+   [
+    "12/1",
+    "Missionary Ventures",
+    "",
+    1100.0
+   ],
+   [
+    "12/1",
+    "Heart & Hand International",
+    "",
+    750.0
+   ],
+   [
+    "12/1",
+    "Tanya Wieland",
+    "Counseling services",
+    600.0
+   ],
+   [
+    "11/30",
+    "Clayton Nisly",
+    "",
+    800.0
+   ],
+   [
+    "11/30",
+    "Best Sweeping Specialist",
+    "Full and fire lane parking lot sweeping services",
+    402.0
+   ],
+   [
+    "11/27",
+    "Global Gates",
+    "",
+    750.0
+   ],
+   [
+    "11/25",
+    "Economy Offset Print and Digital Services",
+    "4 x 4 Ministry Cards on white card stock",
+    416.04
+   ],
+   [
+    "11/25",
+    "Economy Offset Print and Digital Services",
+    "Connect Breakfast invite cards and Next Steps welcome cards",
+    167.18
+   ],
+   [
+    "11/25",
+    "Economy Offset Print and Digital Services",
+    "printing services for Ladies Christmas Brunch white card stock",
+    100.91
+   ]
+  ],
+  "ap_out": 8480.49,
+  "ap_open_n": 11,
+  "_ramp_note": "Run date 12/2 falls after month-end; card MTD and AP paid MTD scoped to the reporting month (Nov 1-30) to match the 'November MTD' labels. Dec 1-2 activity: card $3,344.78 (15 txns), bills paid $2,450 (3)."
  },
  "net_assets": {
   "unrestricted_funds_3900": 445929.83,
-  "net_revenue_ytd": -262114.49,
-  "net_revenue_source": "QBO P&L Jan 1 to run date (Net Revenue = Net Operating Income -161,469.42 + Other Income 253,841.14 - Other Expenses 354,486.21; Net Revenue row itself truncated by connector); 3900 = unrestricted - net revenue",
-  "unrestricted": 183815.34,
+  "net_revenue_ytd": -296601.04,
+  "net_revenue_source": "QBO P&L Jan 1 to run date (Net Revenue = Net Operating Income -195,955.97 + Other Income 253,841.14 - Other Expenses 354,486.21; Net Revenue row itself truncated by connector); 3900 = unrestricted - net revenue",
+  "unrestricted": 149328.79,
   "designated_positive": 399148.85,
   "temporarily_restricted_total": -868686.12,
   "self_restricted_total": 5345.69,
-  "total_equity": -679525.09,
-  "check_equity_less_funds": 183815.34,
+  "total_equity": -714011.64,
+  "check_equity_less_funds": 149328.79,
   "basis": "accrual",
   "source": "QBO balance sheet THIS_YEAR_TO_DATE"
  }
