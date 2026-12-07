@@ -1,49 +1,51 @@
 {
  "_note": "Dynamic data pulled fresh each weekly run. Everything here is genuinely live: the open month, last-week giving, bank/loan balances, PCO committed/retention (rolling 12mo), and Ramp activity. Overwrite this file each run; the renderer merges it with the warehouse (closed-month actuals, budget, loan terms).",
- "run_date": "December 2, 2026",
- "run_weekday": "Wednesday",
- "data_through": "November 22, 2026",
- "weeks_ytd": 47,
+ "run_date": "December 7, 2026",
+ "run_weekday": "Monday",
+ "data_through": "November 29, 2026",
+ "weeks_ytd": 48,
  "reporting_month_index": 11,
  "reporting_month_name": "November",
  "current_month": {
-  "giving4100": 108222.97,
-  "op_income": 111923.43,
-  "op_expense": 64112.15,
-  "personnel": 42657.79,
-  "facilities": 12684.47,
+  "giving4100": 204009.11,
+  "op_income": 207864.07,
+  "op_expense": 100856.79,
+  "personnel": 77144.34,
+  "facilities": 14542.61,
   "partial": true
  },
- "last_week_giving": 29290.68,
- "bank": 706850.24,
- "loan_balance": 1431353.21,
+ "last_week_giving": 95786.14,
+ "bank": 820362.24,
+ "loan_balance": 1430001.84,
  "giving_health": {
-  "committed": 294,
+  "committed": 298,
   "households": 507,
-  "new_donors_year": 66,
+  "new_donors_year": 71,
   "new_donors_week": 0,
-  "donors_ttm": 369,
-  "donors_ttm_prior": 351,
-  "donor_households_ttm": 329,
-  "donors_ttm_window": "2025-11-23..2026-11-22",
-  "committed_individuals": 329,
+  "donors_ttm": 373,
+  "donors_ttm_prior": 349,
+  "donor_households_ttm": 333,
+  "donors_ttm_window": "2025-11-30..2026-11-29",
+  "committed_individuals": 333,
   "committed_basis": "household"
  },
  "retention": {
   "retained": 228,
-  "lapsed": 46,
-  "new": 66,
-  "rate": 83.2,
-  "prior": 274,
+  "lapsed": 45,
+  "new": 70,
+  "rate": 83.5,
+  "prior": 273,
   "basis": "household"
  },
  "ramp": {
-  "card_mtd": 20998.57,
-  "card_mtd_n": 145,
-  "card_7d": 5530.08,
-  "card_7d_n": 36,
+  "card_mtd": 20808.4,
+  "card_mtd_n": 143,
+  "card_7d": 5911.11,
+  "card_7d_n": 40,
   "ap_paid_mtd": 6766.56,
   "ap_paid_n": 14,
+  "ap_out": 5948.24,
+  "ap_open_n": 7,
   "card_over": [
    [
     "12/1",
@@ -53,21 +55,45 @@
     1780.0
    ],
    [
+    "12/5",
+    "Salvatori's Warsaw",
+    "Jordan Pearson",
+    "",
+    600.0
+   ],
+   [
     "12/1",
     "Himco Waste Away Service",
     "Wrennie Howard",
     "trash removal",
     566.15
-   ],
-   [
-    "11/29",
-    "Subsplash",
-    "Aaron Cunningham",
-    "AC - Subsplash subscription",
-    561.39
    ]
   ],
   "bills_paid": [
+   [
+    "12/7",
+    "Wycliffe Bible Translators",
+    "",
+    800.0
+   ],
+   [
+    "12/3",
+    "Students International",
+    "",
+    800.0
+   ],
+   [
+    "12/2",
+    "Mission Aviation Fellowship",
+    "",
+    800.0
+   ],
+   [
+    "12/2",
+    "Hawkins Water Tech., Inc.",
+    "Salt and fuel surcharge for water treatment",
+    132.25
+   ],
    [
     "12/1",
     "Missionary Ventures",
@@ -97,46 +123,20 @@
     "Best Sweeping Specialist",
     "Full and fire lane parking lot sweeping services",
     402.0
-   ],
-   [
-    "11/27",
-    "Global Gates",
-    "",
-    750.0
-   ],
-   [
-    "11/25",
-    "Economy Offset Print and Digital Services",
-    "4 x 4 Ministry Cards on white card stock",
-    416.04
-   ],
-   [
-    "11/25",
-    "Economy Offset Print and Digital Services",
-    "Connect Breakfast invite cards and Next Steps welcome cards",
-    167.18
-   ],
-   [
-    "11/25",
-    "Economy Offset Print and Digital Services",
-    "printing services for Ladies Christmas Brunch white card stock",
-    100.91
    ]
   ],
-  "ap_out": 8480.49,
-  "ap_open_n": 11,
-  "_ramp_note": "Run date 12/2 falls after month-end; card MTD and AP paid MTD scoped to the reporting month (Nov 1-30) to match the 'November MTD' labels. Dec 1-2 activity: card $3,344.78 (15 txns), bills paid $2,450 (3)."
+  "_ramp_note": "DATA_THROUGH fell back to 11/29, so card MTD and AP paid MTD are scoped to the reporting month (Nov 1-30) to match the 'November MTD' labels. Dec 1-7 activity: card $5,489.08 (36 txns), bills paid $4,982.25 (7)."
  },
  "net_assets": {
   "unrestricted_funds_3900": 445929.83,
-  "net_revenue_ytd": -296601.04,
-  "net_revenue_source": "QBO P&L Jan 1 to run date (Net Revenue = Net Operating Income -195,955.97 + Other Income 253,841.14 - Other Expenses 354,486.21; Net Revenue row itself truncated by connector); 3900 = unrestricted - net revenue",
-  "unrestricted": 149328.79,
+  "net_revenue_ytd": -181737.67,
+  "net_revenue_source": "QBO P&L Jan 1 to run date (Net Revenue); 3900 = unrestricted - net revenue",
+  "unrestricted": 264192.16,
   "designated_positive": 399148.85,
   "temporarily_restricted_total": -868686.12,
   "self_restricted_total": 5345.69,
-  "total_equity": -714011.64,
-  "check_equity_less_funds": 149328.79,
+  "total_equity": -599148.27,
+  "check_equity_less_funds": 264192.16,
   "basis": "accrual",
   "source": "QBO balance sheet THIS_YEAR_TO_DATE"
  }
