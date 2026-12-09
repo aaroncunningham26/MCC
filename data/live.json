@@ -1,75 +1,67 @@
 {
  "_note": "Dynamic data pulled fresh each weekly run. Everything here is genuinely live: the open month, last-week giving, bank/loan balances, PCO committed/retention (rolling 12mo), and Ramp activity. Overwrite this file each run; the renderer merges it with the warehouse (closed-month actuals, budget, loan terms).",
- "run_date": "December 7, 2026",
- "run_weekday": "Monday",
- "data_through": "November 29, 2026",
- "weeks_ytd": 48,
- "reporting_month_index": 11,
- "reporting_month_name": "November",
+ "run_date": "December 9, 2026",
+ "run_weekday": "Wednesday",
+ "data_through": "December 6, 2026",
+ "weeks_ytd": 49,
+ "reporting_month_index": 12,
+ "reporting_month_name": "December",
  "current_month": {
-  "giving4100": 204009.11,
-  "op_income": 207864.07,
-  "op_expense": 100856.79,
-  "personnel": 77144.34,
-  "facilities": 14542.61,
+  "giving4100": 35770.44,
+  "op_income": 36843.49,
+  "op_expense": 290.63,
+  "personnel": 0.0,
+  "facilities": 0.0,
   "partial": true
  },
- "last_week_giving": 95786.14,
- "bank": 820362.24,
- "loan_balance": 1430001.84,
+ "last_week_giving": 35770.44,
+ "bank": 843952.89,
+ "loan_balance": 1428648.73,
  "giving_health": {
-  "committed": 298,
+  "committed": 297,
   "households": 507,
-  "new_donors_year": 71,
+  "new_donors_year": 69,
   "new_donors_week": 0,
-  "donors_ttm": 373,
-  "donors_ttm_prior": 349,
-  "donor_households_ttm": 333,
-  "donors_ttm_window": "2025-11-30..2026-11-29",
-  "committed_individuals": 333,
-  "committed_basis": "household"
+  "donors_ttm": 372,
+  "donors_ttm_prior": 347,
+  "donor_households_ttm": 331,
+  "donors_ttm_window": "2025-12-07..2026-12-06",
+  "committed_basis": "household",
+  "committed_individuals": 332
  },
  "retention": {
   "retained": 228,
   "lapsed": 45,
-  "new": 70,
+  "new": 69,
   "rate": 83.5,
   "prior": 273,
   "basis": "household"
  },
  "ramp": {
-  "card_mtd": 20808.4,
-  "card_mtd_n": 143,
-  "card_7d": 5911.11,
-  "card_7d_n": 40,
-  "ap_paid_mtd": 6766.56,
-  "ap_paid_n": 14,
-  "ap_out": 5948.24,
-  "ap_open_n": 7,
+  "card_mtd": 6650.31,
+  "card_mtd_n": 44,
+  "card_7d": 3304.4,
+  "card_7d_n": 29,
+  "ap_paid_mtd": 5140.66,
+  "ap_paid_n": 8,
+  "ap_out": 6598.05,
+  "ap_open_n": 8,
   "card_over": [
-   [
-    "12/1",
-    "Church Finance",
-    "Aaron Cunningham",
-    "AC - Outsourced accounting subscription",
-    1780.0
-   ],
    [
     "12/5",
     "Salvatori's Warsaw",
     "Jordan Pearson",
     "",
     600.0
-   ],
-   [
-    "12/1",
-    "Himco Waste Away Service",
-    "Wrennie Howard",
-    "trash removal",
-    566.15
    ]
   ],
   "bills_paid": [
+   [
+    "12/8",
+    "Economy Offset Print and Digital Services",
+    "Printing of full color Christmas invites on white card stock",
+    158.41
+   ],
    [
     "12/7",
     "Wycliffe Bible Translators",
@@ -93,50 +85,19 @@
     "Hawkins Water Tech., Inc.",
     "Salt and fuel surcharge for water treatment",
     132.25
-   ],
-   [
-    "12/1",
-    "Missionary Ventures",
-    "",
-    1100.0
-   ],
-   [
-    "12/1",
-    "Heart & Hand International",
-    "",
-    750.0
-   ],
-   [
-    "12/1",
-    "Tanya Wieland",
-    "Counseling services",
-    600.0
-   ],
-   [
-    "11/30",
-    "Clayton Nisly",
-    "",
-    800.0
-   ],
-   [
-    "11/30",
-    "Best Sweeping Specialist",
-    "Full and fire lane parking lot sweeping services",
-    402.0
    ]
-  ],
-  "_ramp_note": "DATA_THROUGH fell back to 11/29, so card MTD and AP paid MTD are scoped to the reporting month (Nov 1-30) to match the 'November MTD' labels. Dec 1-7 activity: card $5,489.08 (36 txns), bills paid $4,982.25 (7)."
+  ]
  },
  "net_assets": {
   "unrestricted_funds_3900": 445929.83,
-  "net_revenue_ytd": -181737.67,
+  "net_revenue_ytd": -157602.13,
   "net_revenue_source": "QBO P&L Jan 1 to run date (Net Revenue); 3900 = unrestricted - net revenue",
-  "unrestricted": 264192.16,
+  "unrestricted": 288327.7,
   "designated_positive": 399148.85,
   "temporarily_restricted_total": -868686.12,
   "self_restricted_total": 5345.69,
-  "total_equity": -599148.27,
-  "check_equity_less_funds": 264192.16,
+  "total_equity": -575012.73,
+  "check_equity_less_funds": 288327.7,
   "basis": "accrual",
   "source": "QBO balance sheet THIS_YEAR_TO_DATE"
  }
