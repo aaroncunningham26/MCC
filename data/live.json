@@ -1,103 +1,85 @@
 {
  "_note": "Dynamic data pulled fresh each weekly run. Everything here is genuinely live: the open month, last-week giving, bank/loan balances, PCO committed/retention (rolling 12mo), and Ramp activity. Overwrite this file each run; the renderer merges it with the warehouse (closed-month actuals, budget, loan terms).",
- "run_date": "December 9, 2026",
+ "run_date": "December 16, 2026",
  "run_weekday": "Wednesday",
- "data_through": "December 6, 2026",
- "weeks_ytd": 49,
+ "data_through": "December 13, 2026",
+ "weeks_ytd": 50,
  "reporting_month_index": 12,
  "reporting_month_name": "December",
  "current_month": {
-  "giving4100": 35770.44,
-  "op_income": 36843.49,
-  "op_expense": 290.63,
-  "personnel": 0.0,
-  "facilities": 0.0,
+  "giving4100": 94557.12,
+  "op_income": 95761.18,
+  "op_expense": 46592.19,
+  "personnel": 41768.24,
+  "facilities": 2486.86,
   "partial": true
  },
- "last_week_giving": 35770.44,
- "bank": 843952.89,
- "loan_balance": 1428648.73,
+ "last_week_giving": 59419.8,
+ "bank": 842446.78,
+ "loan_balance": 1427293.85,
  "giving_health": {
   "committed": 297,
-  "households": 507,
-  "new_donors_year": 69,
+  "households": 506,
+  "new_donors_year": 68,
   "new_donors_week": 0,
-  "donors_ttm": 372,
-  "donors_ttm_prior": 347,
+  "donors_ttm": 371,
+  "donors_ttm_prior": 342,
   "donor_households_ttm": 331,
-  "donors_ttm_window": "2025-12-07..2026-12-06",
-  "committed_basis": "household",
-  "committed_individuals": 332
+  "donors_ttm_window": "2025-12-14..2026-12-13",
+  "committed_individuals": 331,
+  "committed_basis": "household"
  },
  "retention": {
-  "retained": 228,
-  "lapsed": 45,
-  "new": 69,
-  "rate": 83.5,
-  "prior": 273,
+  "retained": 225,
+  "lapsed": 44,
+  "new": 72,
+  "rate": 83.6,
+  "prior": 269,
   "basis": "household"
  },
  "ramp": {
-  "card_mtd": 6650.31,
-  "card_mtd_n": 44,
-  "card_7d": 3304.4,
-  "card_7d_n": 29,
-  "ap_paid_mtd": 5140.66,
-  "ap_paid_n": 8,
-  "ap_out": 6598.05,
-  "ap_open_n": 8,
+  "card_mtd": 10187.93,
+  "card_mtd_n": 75,
+  "card_7d": 3579.45,
+  "card_7d_n": 32,
+  "ap_paid_mtd": 6198.66,
+  "ap_paid_n": 10,
+  "ap_out": 11422.05,
+  "ap_open_n": 14,
   "card_over": [
    [
-    "12/5",
-    "Salvatori's Warsaw",
-    "Jordan Pearson",
+    "12/15",
+    "Digistitch Custom Apparel",
+    "Wrennie Howard",
     "",
-    600.0
+    643.75
    ]
   ],
   "bills_paid": [
    [
-    "12/8",
-    "Economy Offset Print and Digital Services",
-    "Printing of full color Christmas invites on white card stock",
-    158.41
-   ],
-   [
-    "12/7",
-    "Wycliffe Bible Translators",
+    "12/15",
+    "Glendon and Lorna Bender",
     "",
     800.0
    ],
    [
-    "12/3",
-    "Students International",
-    "",
-    800.0
-   ],
-   [
-    "12/2",
-    "Mission Aviation Fellowship",
-    "",
-    800.0
-   ],
-   [
-    "12/2",
-    "Hawkins Water Tech., Inc.",
-    "Salt and fuel surcharge for water treatment",
-    132.25
+    "12/11",
+    "Restaurant Equipment Service Group",
+    "Repair of coffee brewer urn including labor and travel travel",
+    258.0
    ]
   ]
  },
  "net_assets": {
-  "unrestricted_funds_3900": 445929.83,
-  "net_revenue_ytd": -157602.13,
+  "unrestricted_funds_3900": 427019.08,
+  "net_revenue_ytd": -182555.23,
   "net_revenue_source": "QBO P&L Jan 1 to run date (Net Revenue); 3900 = unrestricted - net revenue",
-  "unrestricted": 288327.7,
-  "designated_positive": 399148.85,
-  "temporarily_restricted_total": -868686.12,
+  "unrestricted": 244463.85,
+  "designated_positive": 415309.79,
+  "temporarily_restricted_total": -849775.37,
   "self_restricted_total": 5345.69,
-  "total_equity": -575012.73,
-  "check_equity_less_funds": 288327.7,
+  "total_equity": -599965.83,
+  "check_equity_less_funds": 244463.85,
   "basis": "accrual",
   "source": "QBO balance sheet THIS_YEAR_TO_DATE"
  }
