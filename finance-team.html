@@ -142,6 +142,15 @@ footer a{color:var(--slate);font-weight:700;text-decoration:none;}
 </section>
 
 <section>
+  <h2>Quarterly Giving &mdash; 2026 vs Prior Years</h2>
+  <div class="callout">Q3 2026 finished up ~10% vs Q3 2025. Q4 to date (through December 13, 2026) is $489,220 &mdash; 104% of Q4 2025's full $470,593, already above every prior full Q4 since 2022.</div>
+  <div class="chartbox"><canvas id="quarterChart" height="110"></canvas></div>
+  <table class="cmp" style="margin-top:14px"><thead><tr><th>Year</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th><th>Total</th></tr></thead>
+  <tbody><tr><th>2022</th><td>$293,051</td><td>$374,373</td><td>$301,209</td><td>$437,551</td><td class='tot'>$1,406,184</td></tr><tr><th>2023</th><td>$273,847</td><td>$345,647</td><td>$411,898</td><td>$484,320</td><td class='tot'>$1,515,712</td></tr><tr><th>2024</th><td>$301,891</td><td>$334,223</td><td>$342,729</td><td>$439,847</td><td class='tot'>$1,418,690</td></tr><tr><th>2025</th><td>$324,440</td><td>$395,776</td><td>$362,716</td><td>$470,593</td><td class='tot'>$1,553,525</td></tr><tr class='cur'><th>2026</th><td>$345,662</td><td>$446,722</td><td>$397,266</td><td>$489,220 &dagger;</td><td class='tot'>$1,678,871</td></tr><tr><th style='font-weight:700;color:var(--muted)'>2026 vs 2025</th><td style='color:var(--green);font-weight:700'>+7%</td><td style='color:var(--green);font-weight:700'>+13%</td><td style='color:var(--green);font-weight:700'>+10%</td><td style='color:var(--muted)'>104% so far</td><td class='tot'></td></tr><tr><th style='font-weight:700;color:var(--muted)'>2026 giving (4100)</th><td style='color:var(--muted)'>$320,238</td><td style='color:var(--muted)'>$416,703</td><td style='color:var(--muted)'>$387,377</td><td style='color:var(--muted)'>$478,289</td><td class='tot' style='color:var(--muted)'>$1,602,607</td></tr></tbody></table>
+  <div class="cap">Operating income by calendar quarter, the same basis for every year (2022&ndash;2025 from PowerChurch, 2026 from QuickBooks Online) &mdash; prior years are only available at that level, and giving is roughly 97% of it. The 2026 giving (4100) row is shown for reference. &dagger; Q4 2026 is partial, through December 13, 2026; most December giving typically arrives in the last two weeks, so a partial Q4 understates the full quarter.</div>
+</section>
+
+<section>
   <h2>Giving Health</h2>
   <div class="grid g5">
     <div class="card"><div class="kpi-l">Committed Households</div><div class="kpi-n">297</div><div class="kpi-s">Gave &gt;$200 to 4100 &middot; trailing 12 mo</div></div>
@@ -294,6 +303,20 @@ function mk(id,d2024,d2025,d2026,lab){
  });
 }
 mk('givingChart',[76299.0, 86725.0, 138867.0, 114826.0, 97422.0, 121975.0, 111852.0, 101834.0, 129043.0, 97945.0, 99601.0, 242301.0],[65693.0, 97362.0, 161385.0, 130448.0, 132355.0, 132973.0, 100146.0, 145551.0, 117019.0, 123389.0, 123635.0, 223569.0],[96872.49, 101828.06, 121537.32, 171822.96, 107732.8, 137147.08, 125714.37, 128492.96, 133169.23, 127546.54, 204009.11, 146733.74],'Giving');
+new Chart(document.getElementById('quarterChart'),{type:'bar',
+ data:{labels:['Q1','Q2','Q3','Q4'],datasets:[
+  {label:'2022',data:[293051.0, 374373.0, 301209.0, 437551.0],backgroundColor:'#d3d7de'},
+  {label:'2023',data:[273847.0, 345647.0, 411898.0, 484320.0],backgroundColor:'#aab1bc'},
+  {label:'2024',data:[301891.0, 334223.0, 342729.0, 439847.0],backgroundColor:'#C8842A'},
+  {label:'2025',data:[324440.0, 395776.0, 362716.0, 470593.0],backgroundColor:'#2F8F5B'},
+  {label:'2026',data:[345662.19, 446722.0, 397266.22, 489220.42],backgroundColor:'#343A44'}
+ ]},
+ options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+  plugins:{legend:{position:'top',labels:{usePointStyle:true,boxWidth:8,font:{size:12,weight:'700'}}},
+   tooltip:{callbacks:{label:(c)=>c.dataset.label+': '+(c.parsed.y==null?'—':'$'+Math.round(c.parsed.y).toLocaleString())}}},
+  scales:{y:{ticks:{callback:(v)=>'$'+(v/1000)+'k'},grid:{color:'#eef0f3'}},x:{grid:{display:false}}}
+ }
+});
 mk('expenseChart',[102264.0, 118014.0, 91828.0, 96847.0, 134588.0, 121862.0, 96511.0, 100754.0, 102729.0, 147714.0, 104708.0, 171347.0],[121234.0, 119485.0, 120650.0, 142802.0, 124219.0, 149949.0, 112898.0, 128108.0, 120214.0, 160439.0, 129052.0, 145528.0],[147212.47, 152827.55, 153449.52, 189917.69, 147390.06, 142459.9, 170444.41, 131662.62, 128359.64, 161735.45, 103524.1, 46592.19],'Expense');
 </script>
 </body>

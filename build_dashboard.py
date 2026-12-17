@@ -639,6 +639,62 @@ def bills_rows():
     if not bills_paid: return "<tr><td colspan='4' class='none'>No bills paid this week</td></tr>"
     return "".join("<tr><td>%s</td><td>%s</td><td class='ldesc'>%s</td><td class='amt'>%s</td></tr>"%(r[0],r[1],r[2] or "&mdash;",dc(r[3])) for r in bills_paid)
 
+
+# ---- Quarterly comparison (added 2026-12-17) ----
+# Operating-income basis for every year: the warehouse only holds monthly
+# op_income for 2022-2025 (no 4100 split), so 2026 uses op_income too to keep
+# it apples-to-apples. 2026 4100 giving is shown as a reference row.
+Q_YEARS = (2022, 2023, 2024, 2025)
+Q_CUR = (RMI - 1) // 3                      # 0-based index of the open quarter
+def _qsum(arr, q):
+    vals = arr[q*3:q*3+3]
+    return round(sum(v for v in vals if v is not None), 2) if vals else None
+q_hist = {yr: [_qsum(inc[yr], q) for q in range(4)] for yr in Q_YEARS}
+q_26   = [_qsum(oi26, q) if q <= Q_CUR else None for q in range(4)]
+q_26g  = [_qsum(g26, q)  if q <= Q_CUR else None for q in range(4)]
+def _qpct(a, b):
+    return None if (a is None or not b) else (a / b - 1) * 100
+_qn = "Q%d" % (Q_CUR + 1)
+_q_prev_full = q_hist[2025][Q_CUR]
+_q_share = (q_26[Q_CUR] / _q_prev_full * 100) if _q_prev_full else None
+_q_best_prior = max(q_hist[yr][Q_CUR] for yr in Q_YEARS)
+if Q_CUR >= 1:
+    _lq = Q_CUR - 1
+    _lq_yoy = _qpct(q_26[_lq], q_hist[2025][_lq])
+    q_callout = ("Q%d 2026 finished %s vs Q%d 2025. " % (_lq + 1, _pct(_lq_yoy), _lq + 1))
+else:
+    q_callout = ""
+q_callout += ("%s to date (through %s) is %s &mdash; %.0f%% of %s 2025's full %s%s." %
+              (_qn, DATA_THROUGH, d(q_26[Q_CUR]), _q_share or 0, _qn, d(_q_prev_full),
+               ", already above every prior full " + _qn + " since 2022" if q_26[Q_CUR] > _q_best_prior else ""))
+
+def q_table():
+    rows = ""
+    for yr in Q_YEARS:
+        cells = "".join("<td>%s</td>" % d(v) for v in q_hist[yr])
+        rows += "<tr><th>%d</th>%s<td class='tot'>%s</td></tr>" % (yr, cells, d(sum(q_hist[yr])))
+    cells = ""
+    for q in range(4):
+        v = q_26[q]
+        cells += ("<td>&mdash;</td>" if v is None else
+                  "<td>%s%s</td>" % (d(v), " &dagger;" if q == Q_CUR else ""))
+    rows += "<tr class='cur'><th>2026</th>%s<td class='tot'>%s</td></tr>" % (cells, d(sum(v for v in q_26 if v is not None)))
+    cells = ""
+    for q in range(4):
+        if q < Q_CUR:
+            p = _qpct(q_26[q], q_hist[2025][q])
+            col = "var(--green)" if p >= 0 else "var(--red)"
+            cells += "<td style='color:%s;font-weight:700'>%s%.0f%%</td>" % (col, "+" if p >= 0 else "&minus;", abs(p))
+        elif q == Q_CUR:
+            cells += "<td style='color:var(--muted)'>%.0f%% so far</td>" % (_q_share or 0)
+        else:
+            cells += "<td>&mdash;</td>"
+    rows += "<tr><th style='font-weight:700;color:var(--muted)'>2026 vs 2025</th>%s<td class='tot'></td></tr>" % cells
+    cells = "".join("<td style='color:var(--muted)'>%s</td>" % ("&mdash;" if v is None else d(v)) for v in q_26g)
+    rows += ("<tr><th style='font-weight:700;color:var(--muted)'>2026 giving (4100)</th>%s"
+             "<td class='tot' style='color:var(--muted)'>%s</td></tr>" % (cells, d(sum(v for v in q_26g if v is not None))))
+    return rows
+
 ds = lambda a: json.dumps(a)
 labels = json.dumps(MONTHS12)
 
@@ -783,6 +839,15 @@ footer a{{color:var(--slate);font-weight:700;text-decoration:none;}}
   <div class="callout">Giving Jan&ndash;{MONTHS12[n_closed-1]} is up ~{giv_yoy:.0f}% vs 2025; {RMONTH} shown partial (through {DATA_THROUGH}).</div>
   <div class="chartbox"><canvas id="givingChart" height="120"></canvas></div>
   {section_insights('monthly')}
+</section>
+
+<section>
+  <h2>Quarterly Giving &mdash; 2026 vs Prior Years</h2>
+  <div class="callout">{q_callout}</div>
+  <div class="chartbox"><canvas id="quarterChart" height="110"></canvas></div>
+  <table class="cmp" style="margin-top:14px"><thead><tr><th>Year</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th><th>Total</th></tr></thead>
+  <tbody>{q_table()}</tbody></table>
+  <div class="cap">Operating income by calendar quarter, the same basis for every year (2022&ndash;2025 from PowerChurch, 2026 from QuickBooks Online) &mdash; prior years are only available at that level, and giving is roughly 97% of it. The 2026 giving (4100) row is shown for reference. &dagger; {_qn} 2026 is partial, through {DATA_THROUGH}; most December giving typically arrives in the last two weeks, so a partial Q4 understates the full quarter.</div>
 </section>
 
 <section>
@@ -938,6 +1003,20 @@ function mk(id,d2024,d2025,d2026,lab){{
  }});
 }}
 mk('givingChart',{ds(giving_2024)},{ds(giving_2025)},{ds(giving_2026)},'Giving');
+new Chart(document.getElementById('quarterChart'),{{type:'bar',
+ data:{{labels:['Q1','Q2','Q3','Q4'],datasets:[
+  {{label:'2022',data:{ds(q_hist[2022])},backgroundColor:'#d3d7de'}},
+  {{label:'2023',data:{ds(q_hist[2023])},backgroundColor:'#aab1bc'}},
+  {{label:'2024',data:{ds(q_hist[2024])},backgroundColor:'#C8842A'}},
+  {{label:'2025',data:{ds(q_hist[2025])},backgroundColor:'#2F8F5B'}},
+  {{label:'2026',data:{ds(q_26)},backgroundColor:'#343A44'}}
+ ]}},
+ options:{{responsive:true,maintainAspectRatio:false,interaction:{{mode:'index',intersect:false}},
+  plugins:{{legend:{{position:'top',labels:{{usePointStyle:true,boxWidth:8,font:{{size:12,weight:'700'}}}}}},
+   tooltip:{{callbacks:{{label:(c)=>c.dataset.label+': '+(c.parsed.y==null?'—':'$'+Math.round(c.parsed.y).toLocaleString())}}}}}},
+  scales:{{y:{{ticks:{{callback:(v)=>'$'+(v/1000)+'k'}},grid:{{color:'#eef0f3'}}}},x:{{grid:{{display:false}}}}}}
+ }}
+}});
 mk('expenseChart',{ds(exp_2024)},{ds(exp_2025)},{ds(exp_2026)},'Expense');
 </script>
 </body>
