@@ -1,21 +1,21 @@
 {
  "_note": "Dynamic data pulled fresh each weekly run. Everything here is genuinely live: the open month, last-week giving, bank/loan balances, PCO committed/retention (rolling 12mo), and Ramp activity. Overwrite this file each run; the renderer merges it with the warehouse (closed-month actuals, budget, loan terms).",
- "run_date": "December 16, 2026",
- "run_weekday": "Wednesday",
+ "run_date": "December 17, 2026",
+ "run_weekday": "Thursday",
  "data_through": "December 13, 2026",
  "weeks_ytd": 50,
  "reporting_month_index": 12,
  "reporting_month_name": "December",
  "current_month": {
-  "giving4100": 94557.12,
-  "op_income": 95761.18,
+  "giving4100": 146733.74,
+  "op_income": 148818.8,
   "op_expense": 46592.19,
   "personnel": 41768.24,
   "facilities": 2486.86,
   "partial": true
  },
- "last_week_giving": 59419.8,
- "bank": 842446.78,
+ "last_week_giving": 111596.42,
+ "bank": 902596.56,
  "loan_balance": 1427293.85,
  "giving_health": {
   "committed": 297,
@@ -72,14 +72,14 @@
  },
  "net_assets": {
   "unrestricted_funds_3900": 427019.08,
-  "net_revenue_ytd": -182555.23,
+  "net_revenue_ytd": -125724.79,
   "net_revenue_source": "QBO P&L Jan 1 to run date (Net Revenue); 3900 = unrestricted - net revenue",
-  "unrestricted": 244463.85,
+  "unrestricted": 301294.29,
   "designated_positive": 415309.79,
   "temporarily_restricted_total": -849775.37,
   "self_restricted_total": 5345.69,
-  "total_equity": -599965.83,
-  "check_equity_less_funds": 244463.85,
+  "total_equity": -543135.39,
+  "check_equity_less_funds": 301294.29,
   "basis": "accrual",
   "source": "QBO balance sheet THIS_YEAR_TO_DATE"
  }
